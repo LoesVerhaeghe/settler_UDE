@@ -170,33 +170,6 @@ function batch_settler_ude_equations!(dy, y, par, t)
     return nothing
 end
 
-
-function calculate_sludge_blanket_height(X_layers, X_lim, total_height) 
-    """ Calculate sludge blanket height based on a TSS threshold. 
-    Layer 3 = top layer 
-    Layer 32 = bottom layer 
-    X_lim = TSS concentration defining the sludge blanket interface. 
-    The sludge blanket is defined as the region from the bottom up where the layer concentration is above X_lim. 
-    """ 
-    NrOfLayers = 30
-    h = total_height / NrOfLayers # layer height
-
-    # Only consider the 30 physical layers, from top (3) to bottom (32)
-    X = X_layers[3:32]
-
-    # Find the first layer below the threshold, starting from the bottom
-    index_of_blanket = findfirst(x -> x <= X_lim, reverse(X))
-   
-    if isnothing(index_of_blanket) # All layers are above the threshold 
-        H_S = total_height
-    elseif index_of_blanket == 1 # Even the bottom layer is below the threshold 
-        H_S = 0.0 
-    else # Layers below the threshold crossing constitute the blanket 
-        H_S = (index_of_blanket-1) * h 
-    end 
-    return H_S, index_of_blanket 
-end
-
 # Differentiable sludge blanket height for one state vector (34 entries, layers 3:32 are physical).
 # Searches from the bottom (layer 32) upward for the first layer with X <= X_lim and
 # linearly interpolates the interface position between the two layer centres.

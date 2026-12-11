@@ -1,15 +1,4 @@
-## ##############################################################################################################
-# Settler UDE: BD-type 30-layer batch settler where the SETTLING VELOCITY function is replaced by a NN.
-#   v(X) = v0 * NN(X / X_scale),  NN output in (0,1) via sigmoid  ->  0 < v(X) < v0
-#   Gravitational flux: J(X) = v(X) * X   (Godunov flux limitation kept, but the flux maximum is found numerically)
-#   The mechanistic compression term (compression_reference) is kept unchanged.
-# Optimization workflow mirrors the ASM hybrid UDE script:
-#   - parameter transform / back-transform
-#   - Adam schedule (n_epochs, l_cutoff, batchsize, optimizer)
-#   - minibatching (shuffled DataLoader over settling experiments)
-#   - early stopping in a callback, intermediate saving, loss CSV
-#   - ForwardDiff (PolyesterForwardDiff) gradients through the ODE solver
-#   - validate mode: load params, simulate, plot, save, stop
+
 ## ##############################################################################################################
 
 using CSV
